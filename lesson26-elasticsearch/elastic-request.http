@@ -1,0 +1,67 @@
+# Info about the cluster
+GET http://localhost:9200/_cat 
+
+###
+
+# Listing indexes
+GET http://localhost:9200/_cat/indices
+
+###
+
+# Details about all indexes
+GET http://localhost:9200/_all  
+
+###
+
+# Listing documents of an index, e.g. tasks
+GET http://localhost:9200/tasks/_search
+
+
+###
+
+# Creates an index e.g. tasks
+PUT http://localhost:9200/tasks
+
+###
+
+# Details of a document with _id = t01 and type = _doc
+GET http://localhost:9200/tasks/_doc/t01
+
+###
+
+# Creates or updates a document in index tasks
+PUT http://localhost:9200/tasks/_doc/t01
+Content-Type: application/json
+
+{
+    "name": "swimming",
+    "description": "Swim 2 Km in 50 meters pool."
+}
+
+###
+
+# Creates or updates a document in index tasks
+PUT http://localhost:9200/tasks/_doc/t01
+Content-Type: application/json
+
+{
+    "name": "swimming",
+    "description": "Swim 2 Km in 50 meters pool."
+}
+
+
+###
+
+# Creates a new document
+POST http://localhost:9200/tasks/_doc/
+Content-Type: application/json
+
+{
+    "name": "run",
+    "description": "Trail run 30 Km at Monsanto Lisbon"
+}
+
+###
+
+# Search for documents with a specific field value
+GET http://localhost:9200/tasks/_search?q=description:Monsanto

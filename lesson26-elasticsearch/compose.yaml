@@ -1,0 +1,8 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile-elastic
+    container_name: elasticsearch
+    ports:
+      - "9200:9200"
