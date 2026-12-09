@@ -20,7 +20,7 @@ GET http://localhost:9200/tasks/_search
 ###
 
 # Creates an index e.g. tasks
-PUT http://localhost:9200/tasks
+PUT http://localhost:9200/tasks?refresh=wait_for
 
 ###
 
@@ -30,7 +30,7 @@ GET http://localhost:9200/tasks/_doc/t01
 ###
 
 # Creates or updates a document in index tasks
-PUT http://localhost:9200/tasks/_doc/t01
+PUT http://localhost:9200/tasks/_doc/t01?refresh=wait_for
 Content-Type: application/json
 
 {
@@ -41,7 +41,7 @@ Content-Type: application/json
 ###
 
 # Creates or updates a document in index tasks
-PUT http://localhost:9200/tasks/_doc/t01
+PUT http://localhost:9200/tasks/_doc/t01?refresh=wait_for
 Content-Type: application/json
 
 {
