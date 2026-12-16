@@ -19,8 +19,11 @@
     </form>
     <h3>Tasks</h3>
     <ul id="listOfTasks">
-        {{#each tasks}} <!-- tasks: Array<String> -->
-          <li>{{.}}</li>
+        {{#each tasks}}
+          <li id="task{{id}}">
+            {{description}}
+            <button type="button" class="deleteTask">Delete</button>
+          </li>
         {{/each}}
     </ul>
   </body>

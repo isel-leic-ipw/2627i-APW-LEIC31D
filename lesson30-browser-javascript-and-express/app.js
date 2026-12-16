@@ -21,7 +21,7 @@ app.use(express.urlencoded({ extended: false }));
 
 app.get("/", (req, res) => {
   res.render("home", {
-    tasks: Object.values(tasks)
+    tasks: Object.entries(tasks).map(([id, description]) => ({ id, description }))
   });
 });
 
@@ -39,7 +39,10 @@ app.post("/tasks", (req, res) => {
  */
 app.put("/tasks/:id", (req, res) => {})
 
-app.delete("/tasks/:id", (req, res) => {})
+app.delete("/tasks/:id", (req, res) => {
+  delete tasks[req.params.id];
+  res.redirect(303, "/");
+})
 
 /**
  * Possible workaround for above problem.
